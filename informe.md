@@ -37,7 +37,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** eliminar la activación de la visualización de errores y mantener su registro en el servidor.
 
-**Verificación:** pendiente de aplicar y comprobar la corrección.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.2. Inyección SQL en el formulario de autenticación
 
 **Archivo:** login.php  
@@ -59,7 +59,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** utilizar consultas preparadas y parámetros vinculados.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.3. Fijación de sesión
 
@@ -82,7 +82,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** eliminar la asignación externa del identificador y regenerarlo después de una autenticación correcta.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.4. Almacenamiento inseguro de contraseñas
 
@@ -103,7 +103,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** utilizar password_hash() y password_verify(), adaptando el almacenamiento de las contraseñas.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.5. Inyección SQL en la gestión de citas
 
 **Archivo:** panel.php  
@@ -125,7 +125,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** utilizar consultas preparadas y validar los datos recibidos.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.6. Cross-Site Scripting almacenado
 
@@ -146,7 +146,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** utilizar htmlspecialchars() al mostrar los datos.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.7. Ausencia de protección CSRF
 
@@ -167,7 +167,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** generar y validar tokens CSRF asociados a la sesión del usuario.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.8. Acceso a archivos mediante Path Traversal
 
 **Archivo:** presupuesto.php  
@@ -187,7 +187,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** validar el nombre, la extensión y la ubicación real del archivo antes de permitir su lectura.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.9. Ausencia de comprobación de sesión
 
@@ -202,7 +202,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección propuesta:** iniciar la sesión y comprobar la autenticación del usuario antes de permitir el acceso.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.10. Subida de archivos sin validación
 
 **Archivo:** subir.php  
@@ -222,7 +222,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección:** comprobar el tipo MIME real, limitar el tamaño y permitir únicamente formatos de imagen autorizados.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.11. Nombre de archivo controlado por el usuario
 
@@ -241,7 +241,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección:** generar nombres aleatorios desde el servidor y asignar la extensión según el tipo MIME comprobado.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.12. Ausencia de protección CSRF
 
@@ -253,7 +253,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección:** incorporar un token CSRF asociado a la sesión y comprobarlo antes de procesar la subida.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 
 ### 3.13. Inicialización incorrecta de sesión
 
@@ -268,7 +268,7 @@ Durante la revisión del código he detectado que la aplicación activa la visua
 
 **Corrección:** incorporar session_start() antes de comprobar la autenticación del usuario.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.14. Revisión de la lógica de cálculo de tarifas
 
 **Archivo:** tarifas.php.
@@ -281,7 +281,7 @@ Se ha observado que los tipos de servicio desconocidos reciben una tarifa base d
 
 No se realizan modificaciones en este archivo para conservar la lógica de negocio original.
 
-**Verificación:** pendiente de las pruebas unitarias.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.15. Cierre de sesión incompleto
 
 **Archivo:** salir.php.  
@@ -295,7 +295,7 @@ No se realizan modificaciones en este archivo para conservar la lógica de negoc
 
 **Corrección:** limpiar las variables de sesión, eliminar la cookie correspondiente, destruir la sesión y finalizar la ejecución después de redirigir al usuario.
 
-**Verificación:** pendiente.
+**Verificación:** consultar los resultados del apartado 4.
 ### 3.16. Exposición de información del servidor
 
 **Archivo:** info.php.  
@@ -317,4 +317,63 @@ No se realizan modificaciones en este archivo para conservar la lógica de negoc
 
 **Corrección definitiva:** eliminar el archivo del repositorio y del entorno de producción, puesto que no resulta necesario para el funcionamiento de la aplicación.
 
-**Verificación:** pendiente de comprobar la eliminación definitiva.
+**Verificación:** consultar los resultados del apartado 4.
+## 4. Resultados de las verificaciones
+
+Tras aplicar las correcciones identificadas durante la auditoría, he realizado diferentes comprobaciones para verificar el funcionamiento de la aplicación y las medidas de seguridad incorporadas.
+
+Los siguientes resultados actualizan los estados pendientes indicados en el apartado 3.
+
+| Hallazgo | Comprobación realizada | Resultado |
+|---|---|---|
+| 3.1. Exposición de errores PHP | Eliminación de la directiva que habilitaba los errores en pantalla | Corrección revisada |
+| 3.2. Inyección SQL en autenticación | Consultas preparadas e inicio de sesión correcto e incorrecto | Corrección revisada y funcionamiento comprobado |
+| 3.3. Fijación de sesión | Eliminación del identificador recibido por GET y regeneración de sesión | Corrección revisada |
+| 3.4. Almacenamiento de contraseñas | Sustitución de MD5 por password_hash() y password_verify() | Funcionamiento comprobado |
+| 3.5. Inyección SQL en citas | Consultas preparadas y actualización de citas | Corrección revisada y funcionamiento comprobado |
+| 3.6. XSS almacenado | Incorporación de htmlspecialchars() en las salidas HTML | Corrección revisada |
+| 3.7. CSRF en el panel | Incorporación y validación de tokens asociados a la sesión | Corrección revisada |
+| 3.8. Path Traversal | Validación del nombre, extensión y ubicación del presupuesto | Corrección revisada y descarga funcional comprobada |
+| 3.9. Comprobación de sesión | Incorporación del control de autenticación en presupuestos | Corrección revisada |
+| 3.10. Subida de archivos | Validación del formato, tamaño y contenido de las fotografías | Subida legítima comprobada |
+| 3.11. Nombre de archivo | Generación de nombres aleatorios y permisos 640 | Comprobado |
+| 3.12. CSRF en subida de archivos | Incorporación de tokens de seguridad | Corrección revisada |
+| 3.13. Inicialización de sesión | Incorporación de session_start() | Funcionamiento comprobado |
+| 3.14. Lógica de tarifas | Ejecución de 10 pruebas unitarias | 10 correctas y 0 fallidas |
+| 3.15. Cierre de sesión | Cierre de sesión y redirección al formulario de acceso | Funcionamiento comprobado |
+| 3.16. Información del servidor | Eliminación de info.php del repositorio y de producción | Comprobado |
+
+Las comprobaciones funcionales permiten confirmar que las modificaciones no han impedido el funcionamiento habitual de la aplicación. Las correcciones verificadas mediante revisión estática no equivalen a una validación dinámica exhaustiva de todas las vulnerabilidades.
+
+## 5. Pruebas unitarias y de integración
+
+Se han desarrollado dos scripts independientes para comprobar la lógica de negocio y la comunicación entre PHP y MySQL.
+
+- Pruebas unitarias: 10 correctas y 0 fallidas.
+- Pruebas de integración: 8 correctas y 0 fallidas.
+- Total: 18 pruebas superadas.
+
+Los scripts se encuentran en el directorio tests del repositorio, junto con las instrucciones necesarias para su ejecución.
+
+## 6. Registro de las modificaciones
+
+Las correcciones realizadas se han registrado mediante Git y publicado en el repositorio personal del proyecto.
+
+Repositorio:
+
+https://github.com/jorgedlr709/findeval-tallermoreno
+
+Commits principales:
+
+- f2cc9f3: externalización de credenciales y eliminación de secretos.
+- b9a9c6b: corrección de vulnerabilidades detectadas durante la auditoría.
+
+## 7. Conclusiones y limitaciones
+
+Durante este proyecto he realizado una auditoría del código fuente de Taller Moreno, identificando diferentes problemas relacionados con la autenticación, las consultas SQL, la gestión de sesiones, la subida de archivos y la exposición de información.
+
+He aplicado medidas correctivas tanto en el código fuente como en la configuración del servidor, manteniendo las funcionalidades originales de la aplicación.
+
+La arquitectura monolítica utiliza una única máquina virtual para Apache, PHP y MySQL. Aunque la base de datos no está expuesta a la red y se han restringido sus privilegios, un compromiso del proceso PHP podría permitir el acceso a los recursos que dicho proceso tiene autorizados.
+
+Como mejora futura se propone reforzar la separación entre componentes y realizar pruebas de seguridad adicionales para verificar de forma exhaustiva las correcciones aplicadas.
